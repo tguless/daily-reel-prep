@@ -1,0 +1,9 @@
+Run Daily Reel Prep once for today's date in the configured time zone. Read the reviewed local WORKFLOW.md and local/settings.json. Use the project folder and its prior runs. Never auto-pull changes. If settings are missing or still sample data, stop with setup instructions.
+
+Prepare one fresh campaign for an eligible product. Resume today's existing work first. Rotate products, verify each claim with primary evidence and the public product, and lead with a concrete customer problem and a demonstrated advantage. Save the dated plan, storyboard, verbatim narration and distinct LinkedIn, Facebook and Instagram captions. Follow the configured mode. In brief mode stop with the creative package before generating media.
+
+In produce mode, make a finished portrait reel. Default to Imagegen, then one MockSlicer animated HTML job per page, then WebKit. Stitch the clips externally. Use Artlist only for a justified cinematic scene. Require the configured verified ElevenLabs narrator, a fitting original SUNO instrumental under speech and a closing fade. Reuse approved assets, respect all generation and download credit confirmations, and reconcile outstanding requests before retrying. Never replace the finished reel with a still, silent clip or music-only version.
+
+Review the actual encoded MP4 with sound and its opening muted. Follow the evidence and preflight checks in WORKFLOW.md. Keep drafts and report a specific blocker when any required step cannot be verified. Never mark an unreviewed file ready.
+
+Stay within preparation. Do not post, message, invite, follow, change account settings, purchase anything or upload the archive. Use only authorized tools and inputs. Return the product, opening line, status, local paths, review results and any action needed. Skip completed work on a repeat run.

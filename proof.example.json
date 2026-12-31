@@ -1,0 +1,31 @@
+{
+  "campaignId": "",
+  "sha256": "",
+  "method": "mockslicer",
+  "narration": "",
+  "voiceId": "",
+  "model": "",
+  "voiceSourceId": "",
+  "voiceFile": "voice.wav",
+  "musicSourceId": "",
+  "musicFile": "music.wav",
+  "musicFit": "",
+  "pages": [
+    {
+      "jobId": "",
+      "pageCount": 1,
+      "galleryAssetIds": [],
+      "animationId": "",
+      "export": "page-01/index.html",
+      "clip": "page-01.mp4"
+    }
+  ],
+  "generationId": "",
+  "cinematicReason": "",
+  "reviewedAt": "",
+  "mutedHookChecked": false,
+  "motionChecked": false,
+  "heardNarration": false,
+  "heardMusic": false,
+  "fadeChecked": false
+}

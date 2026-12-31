@@ -1,0 +1,12 @@
+# Local account settings, source assets and daily work
+/local/
+/runs/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.mp4
+*.wav
+*.mp3
+*.zip
+.DS_Store

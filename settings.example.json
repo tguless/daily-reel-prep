@@ -1,0 +1,23 @@
+{
+  "mode": "brief",
+  "timezone": "America/New_York",
+  "brand": "Example Studio",
+  "narrator": {
+    "voiceId": "",
+    "model": "eleven_v4"
+  },
+  "products": [
+    {
+      "id": "sample",
+      "name": "Shelf Slip",
+      "enabled": false,
+      "publicUrl": "https://example.com/",
+      "source": "",
+      "audience": "People sharing a small workshop",
+      "brandAssets": [],
+      "creativeNotes": "Fictional example. Replace this entire entry, including the ID and URL.",
+      "disclosures": [],
+      "lastPromoted": null
+    }
+  ]
+}
