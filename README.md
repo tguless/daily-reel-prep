@@ -4,6 +4,8 @@ Prepare a portrait product reel each morning and see which posts bring people to
 
 Start with a single brief in Codex. You can later schedule it for **9 a.m. Eastern every day** or choose your own time. Production mode adds a reviewed MP4. Downloading the project schedules nothing, connects no accounts and spends no credits. You decide what to publish.
 
+**Making a video?** [Install MockSlicer MCP in Codex](MOCKSLICER.md) for the default animation workflow. You can try the dashboard and prepare briefs without it.
+
 ## Try the dashboard without setup
 
 1. On GitHub, choose **Code → Download ZIP** and extract the folder. You can also clone the repository.
@@ -77,7 +79,7 @@ Filter your analytics by `utm_campaign`, then compare `utm_source` for the platf
 
 **Brief mode** needs an agent with access to your evidence. It stops before media generation. **Production mode** adds these dependencies. Connect your own accounts and confirm what each operation costs.
 
-- For designed pages, use ChatGPT Imagegen, MockSlicer with its Asset Library, and Playwright WebKit. Artlist is an optional alternative for cinematic footage.
+- For designed pages, use ChatGPT Imagegen, [connect MockSlicer MCP and check your Asset Library](MOCKSLICER.md), then render the animation with Playwright WebKit. Artlist is an optional alternative for cinematic footage.
 - For the soundtrack, use authorized ElevenLabs narration and an original SUNO instrumental. Reuse approved material where suitable. Keep both stems.
 - Install Python 3.9+, FFmpeg and ffprobe on your PATH. For HTML rendering, install Node.js 20+ and run `npm ci` followed by `npx playwright install webkit` in this folder.
 

@@ -42,7 +42,7 @@ Check the selected tools, rights, cost and required confirmations before each su
 
 **Narration and timing.** Verify the configured ElevenLabs voice and model. Request one take and verify the returned identity against the settings before mixing. Keep the original audio. Measure it, then allow enough time for the complete script and a readable closing hold. Never silently change voices or truncate speech.
 
-**Designed scenes (default).** Use approved product and brand references in Imagegen. Inspect transparent logos on light, dark and checkerboard backgrounds. Record their source paths and hashes. Confirm the active MockSlicer workspace and library, reuse verified assets, and upload only missing clean assets with permission.
+**Designed scenes (default).** Before sending artwork, [connect MockSlicer MCP and check the Asset Library](MOCKSLICER.md). If access fails, keep the draft and report the setup step that needs attention. Use approved product and brand references in Imagegen. Inspect transparent logos on light, dark and checkerboard backgrounds. Record their source paths and hashes. Confirm the active MockSlicer workspace and library, reuse verified assets, and upload only missing clean assets with permission.
 
 1. Split the design into single pages. Submit exactly one page to MockSlicer with explicit `gallery_asset_ids` during HTML reconstruction. Keep the static version.
 2. Animate individual layers from the static version. Ask for page-load CSS or Web Animations, legible type, clear product motion and a settled closing frame. Check the exact animated export and local assets. Review the HTML before running it. Keep secrets outside the export folder.
