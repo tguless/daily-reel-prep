@@ -2,6 +2,10 @@
   "mode": "brief",
   "timezone": "America/New_York",
   "brand": "Example Studio",
+  "dashboard": {
+    "syncOnMorningCheck": false,
+    "syncWhileOpen": false
+  },
   "narrator": {
     "voiceId": "",
     "model": "eleven_v4"
@@ -12,6 +16,8 @@
       "name": "Shelf Slip",
       "enabled": false,
       "publicUrl": "https://example.com/",
+      "ga4PropertyId": "",
+      "ga4StreamId": "",
       "source": "",
       "audience": "People sharing a small workshop",
       "brandAssets": [],

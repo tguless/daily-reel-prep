@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Morning report</title>
+<style>
+:root{color-scheme:light;--ink:#193d39;--sub:#546964;--accent:#006951;--pale:#def2e6;--gold:#b76428;--rule:#dce4df;--paper:#fff;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;font-size:14px;font-weight:520;color:inherit;background:white;min-height:39px;border:1px solid #becfc8;border-radius:9px;padding:7px 12px;max-width:100%}
+select{max-width:220px;cursor:pointer}
+button,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);background:#eff9f3}
+:focus-visible{outline:3px solid #208291;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.65}
+button.solid{background:var(--accent);color:white;border-color:transparent}
+button.solid:hover{background:#01513e}
+small,.note{display:block;font-size:13px;color:var(--sub);line-height:1.48}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.2vw,39px);letter-spacing:-.045em;line-height:1.15}
+h2{font-size:19px;font-weight:660;letter-spacing:-.025em}
+h3{font-size:16px}
+b,strong{font-weight:655}
+.wrap{width:min(1230px,94vw);margin:0 auto}
+.bar{border-bottom:1px solid var(--rule);background:#fff}
+.bar>.wrap,.brand,.cluster,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar>.wrap,.row{justify-content:space-between}
+.bar>.wrap{padding:15px 0}
+.brand{font-size:17px;font-weight:670;min-width:0;letter-spacing:-.025em;overflow-wrap:anywhere}
+.icon{background:#0c5146;border-radius:10px;width:35px;height:35px;display:grid;place-items:center}
+.badge{display:inline-block;border-radius:20px;background:#eaf1ee;padding:4px 10px;font-size:12px;font-weight:650;line-height:1.45;letter-spacing:.01em}
+.good{color:#066044;background:var(--pale)}
+.warm{background:#fff0d7;color:#865009}
+main{padding:30px 0 50px}
+.hero{margin-bottom:22px;gap:22px}
+.hero small{margin-top:7px}
+.tabs{display:flex;background:#e4ebe7;border-radius:10px;padding:3px;gap:2px}
+.tabs button{min-height:34px;padding:4px 12px;background:none;border-color:transparent;border-radius:7px}
+.tabs button[aria-pressed="true"]{background:white;box-shadow:0 1px 3px #03241824}
+.group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.panel{border-radius:16px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 2px 3px #294b3c04;min-width:0}
+.pad{padding:21px 23px}
+.card{padding:18px 21px}
+.card .metric{font-size:clamp(26px,2.8vw,35px);font-weight:660;letter-spacing:-.04em;margin:7px 0 5px}
+.card:first-child{background:#124a40;color:#fff;border-color:#124a40}
+.card:first-child small{color:#ceeae2}
+.label{font-size:13px;font-weight:610}
+.cols{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:16px}
+.top{padding:20px 23px 14px}
+.stack{margin-top:16px}
+.scroll{overflow:auto;border-radius:0 0 16px 16px}
+table{border-spacing:0;border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:14px 15px;text-align:right;vertical-align:middle;border-top:1px solid var(--rule);white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:23px}
+td:last-child,th:last-child{padding-right:23px}
+th{color:var(--sub);font-size:12px;font-weight:600;background:#f8faf8}
+td small{font-size:12px;margin-top:2px}
+td button,.compact{font-size:13px;padding:5px 10px;min-height:34px}
+.chart{position:relative;min-height:188px;display:grid;align-items:center;margin-top:8px}
+.chart svg{width:100%;height:198px;overflow:visible}
+.chart .axis{display:flex;justify-content:space-between;color:var(--sub);font-size:12px;margin-left:37px}
+.dot{display:inline-block;height:9px;width:9px;background:var(--accent);border-radius:99px;margin-right:6px}
+.dot.gold{background:var(--gold)}
+.legend{font-size:12px;color:var(--sub)}
+.rail{height:9px;border-radius:8px;background:#e8eeeb;overflow:hidden;margin-top:7px}
+.rail i{display:block;border-radius:inherit;height:100%;background:#2b8170}
+.barline{margin-top:21px;font-size:14px}
+.tick{font-size:12px;color:var(--sub)}
+.disclosure{display:grid;gap:12px;background:#f8faf8;padding:15px 22px 20px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;border-top:1px solid var(--rule)}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{background:#f8faf8}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--accent)}
+details[open] summary:after{content:"−"}
+summary .identity{flex:1;min-width:0}
+.identity small,.identity strong,.url{overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.stat{text-align:right;min-width:68px}
+.stat small{font-size:12px}
+.disclosure .scroll{background:white;border-radius:10px;border:1px solid var(--rule)}
+.disclosure tr:first-child th{border-top:0}
+.note-box{border:1px solid #e5d7b5;background:#fff7e6;color:#714414;margin-bottom:16px;padding:12px 16px;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+.notice{font-size:13px;min-height:0;color:var(--accent)}
+.notice:not(:empty){margin-bottom:14px}
+.empty{text-align:center;font-size:14px;color:var(--sub);padding:32px 16px;line-height:1.6}
+.facts{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:17px}
+.fact{flex:1;min-width:170px;background:#f4f7f5;border-radius:10px;padding:11px 13px;font-size:14px}
+.fact .note{font-size:12px;margin-top:3px}
+.foot{margin-top:20px;color:var(--sub);font-size:13px}
+.foot p{margin-top:6px}
+.url{font:12px/1.5 ui-monospace,monospace;background:white;border:1px solid var(--rule);border-radius:7px;padding:12px;user-select:all}
+dialog{max-width:min(460px,94vw);background:white;border:1px solid var(--rule);border-radius:15px;color:inherit;padding:22px}
+dialog::backdrop{background:#193d3960}
+dialog p,dialog .cluster,dialog .row{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.group{grid-template-columns:1fr 1fr}.hero{align-items:flex-start}.card{padding:15px 17px}.stats{gap:10px}.stat{min-width:54px}.wrap{width:94vw}.bar>.wrap{gap:10px}.pad,.top{padding:16px}.top .cluster{gap:6px}}
+@media(max-width:580px){.wrap{width:93vw}.bar>.wrap{padding:11px 0}.brand{font-size:15px}.hero{gap:14px;margin-bottom:14px}main{padding:20px 0 38px}.group{gap:9px}.card{padding:13px}.card .metric{font-size:25px}.card small{font-size:12px}.cluster{gap:8px}.label{font-size:12px}.tabs button{padding:4px 9px}select{max-width:100%}.cols,.stack{margin-top:11px}.cols{gap:11px}.chart svg{height:150px}.chart{min-height:140px}summary{padding:14px 15px;align-items:flex-start;flex-wrap:wrap}.stats{width:100%;order:3;justify-content:space-between}.stat{text-align:left}.disclosure{padding:12px}.hero .cluster{width:100%;justify-content:space-between}.hero select{max-width:52%;flex:1}.legend{gap:8px}h2{font-size:18px}td:first-child,th:first-child{padding-left:14px}.badge{font-size:11px}.identity{flex-basis:70%!important}.fact{min-width:130px}.bar .cluster{justify-content:space-between}button,select,input{font-size:13px}}
+@media(max-width:740px){
+table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;border-top:1px solid var(--rule);padding:14px 16px}
+td,td:last-child,td:first-child{display:block;padding:0;border:0;min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left}
+td:first-child{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid #ebefed}
+td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;line-height:1.5;color:var(--sub);margin-bottom:2px}
+.disclosure td:last-child{grid-column:1/-1}
+.disclosure td:last-child:before{display:none}
+.disclosure tr:first-child{border-top:none}
+.disclosure td:empty{display:none}
+.disclosure td:last-child button{min-height:38px}
+.disclosure .scroll{border-radius:12px}
+#properties tr td:first-child strong{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<div class="brand"><span class="icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+<path d="M4 18a9 9 0 0 1 18 0M2 19h22M7 23h12" stroke="#98ddbb" stroke-width="2" stroke-linecap="round"/>
+<path d="M13 2v3M3 7l2 2m18-2-2 2" stroke="#ffe1a6" stroke-width="2" stroke-linecap="round"/></svg></span><span id="brand"></span></div>
+<div class="cluster"><span id="mode" class="badge"></span><button id="export">Export CSV</button><button id="sync" class="solid" hidden>Refresh GA4</button></div>
+</div></header>
+<main class="wrap">
+<div class="hero row"><div><h1>Morning report</h1><small id="dates"></small></div>
+<div class="cluster"><select id="site" aria-label="Property"></select>
+<div class="tabs" id="period" aria-label="Reporting period"><button data-days="7">7D</button><button data-days="30">30D</button><button data-days="90">90D</button></div></div></div>
+<div class="notice" role="status" id="notice"></div><div id="alerts"></div>
+<div class="group" id="cards"></div>
+<div class="cols">
+<section class="panel pad"><div class="row"><h2>Sessions over time</h2><div class="legend cluster"><span><i class="dot"></i>All sessions</span><span><i class="dot gold"></i>From reels</span></div></div>
+<div class="chart" id="chart"></div></section>
+<section class="panel pad"><h2>Where visitors came from</h2><small>Reel sessions by source</small><div id="channels"></div></section>
+</div>
+<section class="panel stack">
+<div class="top row"><div><h2>Properties</h2><small>Reported counts for the selected dates</small></div><small id="coverage"></small></div>
+<div id="properties" class="scroll" tabindex="0" aria-label="Property metrics"></div>
+</section>
+<section class="panel stack">
+<div class="top row"><div><h2>Morning campaigns</h2><small id="summary"></small></div>
+<div class="cluster">
+<select id="channel" aria-label="Platform"><option value="">All platforms</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="linkedin">LinkedIn</option></select>
+<select id="stage" aria-label="Publication"><option value="">All campaigns</option><option value="confirmed">Confirmed posts</option><option value="prepared">Prepared only</option><option value="observed">Traffic detected</option></select>
+</div></div><div id="campaigns"></div></section>
+<section class="panel stack pad"><h2>Data sources</h2><div class="facts" id="facts"></div></section>
+<div class="foot">
+<p>Reel sessions use the source, placement and campaign in each tagged URL. Reshares carrying the original URL credit that original placement. Missing tags, consent choices and reporting delays can reduce measured traffic.</p>
+<p>Totals use available readings. Missing CSV dates stay unknown. Requests include page assets, previews and bots. One visit can produce many requests. GA4 signup events can repeat. Registrations and first uses come from your application. Link results include only the counts you attributed to that placement. A dash means no reading. Each property counts its own users.</p>
+<p id="help"></p>
+</div>
+</main>
+<dialog id="confirm"><h2 id="dtitle"></h2><p id="ddetail"></p><div class="cluster" id="date-field"><label for="posted">Publication date</label><input id="posted" type="date"></div>
+<p class="note">This updates your local record only. No post will be sent.</p>
+<div class="row"><button id="cancel">Cancel</button><button class="solid" id="save">Save record</button></div></dialog>
+<script type="application/json" id="payload">__REPORT_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), token="__LOCAL_TOKEN__";
+const h=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const names={instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',company:'Company',personal:'Personal'};
+const label=c=>c.split('_').map(x=>names[x]).join(' · ');
+let data=JSON.parse($('payload').textContent), days=30, selected='', exportsList=[], pending=null, busy=false;
+const day=(d,n=0)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+const pretty=(d,year=false)=>new Date(d+'T00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:year?'numeric':undefined,timeZone:'UTC'});
+const num=x=>Number.isFinite(x)?x.toLocaleString('en-US'):'—';
+const pct=(a,b)=>Number.isFinite(a)&&b>0?Math.round(a/b*1000)/10+'%':'—';
+const sum=a=>a.some(Number.isFinite)?a.reduce((s,x)=>s+(Number.isFinite(x)?x:0),0):null;
+const col=(a,k)=>sum(a.map(r=>r[k]));
+const inRange=(d,start,end)=>d>=start&&d<=end;
+const total=(x,start,end)=>x.filter(v=>inRange(v.date,start,end));
+function badge(text,color=''){return '<span class="badge '+color+'">'+h(text)+'</span>'}
+function message(value){$('notice').textContent=value}
+function measured(p,start,end){
+ const rr=total(p.daily,start,end);
+ return rr.some(r=>Number.isFinite(r.sessions))||!!(p.at&&!p.error&&p.source==='GA4'&&start>=p.first&&end<=p.end&&!p.limited);
+}
+function validZero(p,start,end){
+ return (p.source==='Sample'||p.source==='GA4'&&p.at&&start>=p.first&&end<=p.end&&!p.limited&&!p.error);
+}
+function nfield(p,rows,key,start,end){
+ const n=col(rows,key);
+ return n===null&&['sessions','engaged','views','signups'].includes(key)&&validZero(p,start,end)?0:n;
+}
+function trend(now,prior){
+ if(now===null||prior===null)return 'No prior comparison';
+ if(prior===0)return now===0?'Unchanged':'No prior sessions';
+ const pc=Math.round((now-prior)*1000/prior)/10;
+ return (pc>0?'+':'')+pc+'% vs prior '+days+' days';
+}
+function card(title,value,desc){
+ return '<section class="panel card"><div class="label">'+h(title)+'</div><div class="metric">'+h(value)+'</div><small>'+h(desc)+'</small></section>'
+}
+function table(headers,body){
+ return '<table><thead><tr>'+headers.map(s=>'<th scope="col">'+h(s)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+function renderChart(items,start,end){
+ const rows=Array.from({length:days},(_,i)=>{
+   const d=day(start,i);
+   return {d,all:sum(items.map(p=>nfield(p,p.daily.filter(r=>r.date===d),'sessions',d,d))),
+     reel:sum(items.map(p=>nfield(p,p.placements.filter(r=>r.date===d),'sessions',d,d)))}
+ });
+ const vals=rows.flatMap(r=>[r.all,r.reel]).filter(Number.isFinite);
+ if(!vals.length){$('chart').innerHTML='<div class="empty">Connect GA4 or import sessions to see traffic over time.</div>';return}
+ const max=Math.max(1,...vals),step=Math.pow(10,Math.max(0,Math.floor(Math.log10(max))-1)),top=4*step*Math.ceil(max/(4*step));
+ const coords=i=>54+i*(522/(days-1)),y=v=>180-162*v/top;
+ let view='<svg role="img" aria-label="Daily sessions, all traffic and reels" viewBox="0 0 590 191" preserveAspectRatio="none">';
+ for(let j=0;j<=4;j++){
+   const v=top*j/4,level=y(v);
+   view+='<path d="M54 '+level+'H576" stroke="#e4ebe7"/><text text-anchor="end" fill="#526961" font-size="'+(window.innerWidth<581?17:12)+'" x="45" y="'+(level+4)+'">'+(v>=10000?new Intl.NumberFormat('en',{notation:'compact'}).format(v):num(v))+'</text>'
+ }
+ for(const [field,color] of [['all','#08735a'],['reel','#b76428']]){
+   let line='',points='',last=false;
+   rows.forEach((r,i)=>{
+     if(!Number.isFinite(r[field])){last=false;return}
+     const x=coords(i),a=y(r[field]);
+     line+=(last?'L':'M')+x+' '+a;
+     last=true;
+     points+='<circle r="'+(days<=7||!Number.isFinite(rows[i-1]?.[field])&&!Number.isFinite(rows[i+1]?.[field])?3:1.3)+'" fill="'+color+'" cx="'+x+'" cy="'+a+'"><title>'+pretty(r.d)+' · '+num(r[field])+(field==='all'?' all sessions':' reel sessions')+'</title></circle>'
+   });
+   view+='<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+points;
+ }
+ $('chart').innerHTML=view+'</svg><div class="axis">'+[0,1,2,3].map(n=>'<span>'+pretty(day(start,Math.round((days-1)*n/3)))+'</span>').join('')+'</div>';
+}
+
+function applyLabels(){for(const t of document.querySelectorAll('table')){const headings=[...t.querySelectorAll('th')].map(h=>h.textContent); for(const row of t.querySelectorAll('tbody tr'))[...row.cells].forEach((td,i)=>td.dataset.label=headings[i])}}
+function selectedItems(){return data.items.filter(p=>!selected||p.key===selected)}
+function toBar(label,n,base){
+ const width=base>0&&Number.isFinite(n)?Math.min(100,n/base*100):0;
+ return '<div class="barline"><div class="row"><strong>'+h(label)+'</strong><div><b>'+num(n)+'</b> <span class="tick"> · '+pct(n,base)+'</span></div></div><div class="rail"><i style="width:'+width+'%"></i></div></div>';
+}
+function facts(items){
+ return items.map(p=>{
+   const values=[p.host];
+   if(p.at)values.push('Checked '+new Date(p.at).toLocaleString()+(p.zone?' · '+p.zone:''));
+   if(p.error)values.push('Refresh delayed · '+p.error);
+   if(p.limited)values.push('Google may withhold some counts');
+   if(p.source==='Needs sync')values.push('Use Refresh GA4 or run the sync command.');
+   if(p.source==='Awaiting traffic')values.push('No reported visits yet.');
+   if(p.source==='No source')values.push('Add GA4 or a local CSV to measure visits.');
+   const usage=p.daily.filter(r=>['activations','requests','registrations'].some(k=>Number.isFinite(r[k]))).map(r=>r.date).sort();
+   if(usage.length)values.push('App totals through '+pretty(usage.at(-1),true));
+   const imported=total(p.daily,day(data.date,1-days),data.date);
+   for(const k of ['sessions','registrations','requests','activations']){if(k==='sessions'&&p.source!=='CSV')continue;const n=imported.filter(row=>Number.isFinite(row[k])).length;if(n&&n<days)values.push(k[0].toUpperCase()+k.slice(1)+' · '+n+' of '+days+' days supplied')}
+   return '<div class="fact"><div class="row"><b>'+h(p.name)+'</b>'+badge(p.source,p.error?'warm':'')+'</div>'+values.map(s=>'<div class="note">'+h(s)+'</div>').join('')+'</div>'
+ }).join('');
+}
+function render(){
+ const opened=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.code));
+ const end=data.date,start=day(end,1-days);
+ $('brand').textContent=data.brand||'Daily Reel Prep';
+ document.title=$('brand').textContent+' · Morning report';
+ $('mode').textContent=data.demo?'Sample data':token?'Local dashboard':'Saved report';
+ $('mode').className='badge '+(data.demo?'warm':'good');
+ $('sync').hidden=!token||!data.items.some(p=>['GA4','Awaiting traffic','Needs sync'].includes(p.source));
+ $('dates').textContent=pretty(start,true)+' – '+pretty(end,true)+' · Includes today';
+ $('alerts').innerHTML=data.warnings.map(s=>'<div class="note-box">'+h(s)+'</div>').join('');
+ if(data.items.some(p=>p.error||p.limited)){
+   $('alerts').innerHTML+='<div class="note-box">Some figures may be delayed or limited. See Data sources for each property’s status.</div>'
+ }
+ if(selected&&!data.items.some(p=>p.key===selected))selected='';
+ $('site').innerHTML='<option value="">All properties</option>'+data.items.map(p=>'<option value="'+h(p.key)+'">'+h(p.name)+'</option>').join('');
+ $('site').value=selected;
+ for(const b of $('period').children)b.setAttribute('aria-pressed',String(+b.dataset.days===days));
+ const items=selectedItems(),series=items.map(p=>{
+   const rows=total(p.daily,start,end), placements=total(p.placements,start,end);
+   const sessions=nfield(p,rows,'sessions',start,end);
+   const prevStart=day(start,-days),prevEnd=day(start,-1);
+   const prior=nfield(p,total(p.daily,prevStart,prevEnd),'sessions',prevStart,prevEnd);
+   const users=p.end===end?p.users[days]:null;
+   return {p,rows,placements,sessions,prior,active:users?.active,newUsers:users?.new,
+     reel:nfield(p,placements,'sessions',start,end),engaged:nfield(p,rows,'engaged',start,end),
+     signups:nfield(p,rows,'signups',start,end),views:nfield(p,rows,'views',start,end),
+     accounts:col(rows,'registrations'),firstUse:col(rows,'activations'),requests:col(rows,'requests')}
+ });
+ const sessions=col(series,'sessions'), reel=col(series,'reel'), accounts=col(series,'accounts'), signups=col(series,'signups');
+ const comparable=series.every(x=>validZero(x.p,day(start,-days),end)&&x.sessions!==null&&x.prior!==null);
+ const available=items.filter(p=>measured(p,start,end)).length;
+ const countSource=k=>series.filter(x=>Number.isFinite(x[k])).length;
+ const coverage=k=>countSource(k)+' of '+series.length+' properties';
+ const share=series.every(x=>x.sessions!==null&&x.reel!==null);
+ $('cards').innerHTML=card('Sessions',num(sessions),comparable?trend(sessions,col(series,'prior')):coverage('sessions'))+
+    card('From morning reels',num(reel),share&&sessions>0?pct(reel,sessions)+' of sessions':coverage('reel'))+
+    card('New users',num(col(series,'newUsers')),countSource('newUsers')<series.length?coverage('newUsers'):'First-time users by property')+
+    card('Registrations',num(accounts),accounts===null?'Add app totals in usage.csv':countSource('accounts')<series.length?coverage('accounts'):col(series,'firstUse')===null?'Recorded by your apps':num(col(series,'firstUse'))+' recorded first uses');
+ $('coverage').textContent=available+' of '+items.length+' reporting sessions · — means unavailable';
+ renderChart(items,start,end);
+ const channels=['instagram','facebook','linkedin'].map(k=>{
+   const n=sum(series.map(x=>nfield(x.p,x.placements.filter(r=>r.placement.startsWith(k+'_')),'sessions',start,end)));
+   return [names[k],n];
+ });
+ $('channels').innerHTML=reel===null?'<div class="empty">Campaign results appear after a tracked visit is reported.</div>':channels.sort((a,b)=>b[1]-a[1]).map(([k,v])=>toBar(k,v,reel)).join('');
+ $('properties').innerHTML=table(['Property','Sessions','Reels','Engaged','Active users','New users','Page views','Signup events','Registrations','First uses','Requests'],series.map(x=>{
+    const p=x.p;
+    return '<tr><td><strong>'+h(p.name)+'</strong><small>'+h(p.host)+'</small></td>'+
+      [num(x.sessions),num(x.reel),pct(x.engaged,x.sessions),num(x.active),num(x.newUsers),num(x.views),num(x.signups),num(x.accounts),num(x.firstUse),num(x.requests)].map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+ }).join(''));
+ $('facts').innerHTML=facts(items);
+ $('help').textContent=data.demo?'Fictional preview. Run the local dashboard with your own settings to see your campaigns.':
+   token?'Displayed from this computer. This tab checks local changes every minute. A check mark on a draft covers its link placement only.':
+   'Snapshot stored on this computer. To confirm publication, run python dashboard.py serve or use the record command. Refresh after a new morning run.';
+ const platform=$('channel').value, stage=$('stage').value;
+ const list=[];
+ for(const {p,placements} of series){
+   for(const [code,plan] of Object.entries(p.campaigns)){
+     const rows=placements.filter(r=>r.campaign===code);
+     const channels=data.channels.filter(c=>(!platform||c.startsWith(platform+'_'))&&(plan.links[c]||plan.posted[c]||rows.some(r=>r.placement===c)));
+     const matches=rows.filter(r=>channels.includes(r.placement));
+     const posted=channels.filter(c=>plan.posted[c]);
+     if(!inRange(plan.date,start,end)&&!posted.some(c=>inRange(plan.posted[c],start,end))&&!matches.length)continue;
+     if(stage==='confirmed'&&!posted.length||stage==='prepared'&&(posted.length||plan.observed)||stage==='observed'&&!matches.length)continue;
+     if(platform&&!channels.length)continue;
+     list.push({p,code,plan,posted,matches,channels});
+   }
+ }
+ list.sort((a,b)=>b.plan.date.localeCompare(a.plan.date)||a.code.localeCompare(b.code));
+ $('summary').textContent=list.length+' campaign'+(list.length===1?'':'s')+' · '+list.reduce((s,x)=>s+x.posted.length,0)+' confirmed placements · Open a row for individual links';
+ exportsList=[['product','campaign','planned','placement','confirmed','from','through','sessions','engaged','signup_events','registrations','first_uses','traffic_source','refreshed','limited','delayed']];
+ $('campaigns').innerHTML=list.map(({p,plan,code,posted,matches,channels})=>{
+   const count=k=>nfield(p,matches,k,start,end);
+   const status=posted.length?badge(posted.length+' posted','good'):plan.observed?badge('Traffic detected'):badge(plan.checked?'Links checked':'Planned');
+   const stat=(name,n)=>'<div class="stat"><strong>'+num(n)+'</strong><small>'+name+'</small></div>';
+   const body=channels.map(c=>{
+     const cRows=matches.filter(r=>r.placement===c);
+     const vals=['sessions','engaged','signups','registrations','activations'].map(k=>nfield(p,cRows,k,start,end));
+     const confirmed=plan.posted[c];
+     exportsList.push([p.key,code,plan.date,c,confirmed||'',start,end,...vals,p.source,p.at||'',String(p.limited),String(Boolean(p.error))]);
+     const rec=token&&!plan.observed?' <button data-action="mark">'+(confirmed?'Undo':'Mark posted')+'</button>':'';
+     return '<tr data-channel="'+h(c)+'"><td><b>'+h(label(c))+'</b><small>'+(confirmed?'Posted '+pretty(confirmed,true):plan.observed?'Seen in reporting':'Unconfirmed')+'</small></td>'+
+       vals.map(v=>'<td>'+num(v)+'</td>').join('')+'<td>'+(plan.links[c]?'<button data-action="copy">Copy link</button>':'')+rec+'</td></tr>';
+   }).join('');
+   return '<details data-product="'+h(p.key)+'" data-code="'+h(code)+'" '+(opened.has(code)?'open':'')+'><summary>'+
+    '<div class="identity"><strong>'+h(p.name)+' · '+pretty(plan.date,true)+'</strong><small>'+h(code)+'</small></div>'+
+    status+'<div class="stats">'+stat('Sessions',count('sessions'))+stat('Engaged',count('engaged'))+stat('Signup events',count('signups'))+
+     (count('registrations')!==null?stat('Registrations',count('registrations')):'')+
+     (count('activations')!==null?stat('First uses',count('activations')):'')+'</div></summary>'+
+    '<div class="disclosure">'+(matches.length&&!posted.length?'<small>Activity is recorded. Publication is unconfirmed.</small>':'')+
+    '<div class="scroll" tabindex="0">'+table(['Placement','Sessions','Engaged','Signup events','Registrations','First uses','Links'],body)+'</div><div class="url" hidden></div></div></details>'
+ }).join('')||'<div class="empty">No matching campaigns. New morning link sets appear here automatically.</div>';
+ applyLabels();
+}
+async function request(action,body={}){
+ if(!token||busy)return;
+ busy=true;$('sync').disabled=true;
+ try{
+  const res=await fetch('/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':token},body:JSON.stringify(body),cache:'no-store'});
+  if(!res.ok)throw Error('Update failed');
+  const next=await res.json();
+  if(action!=='data'||JSON.stringify(next)!==JSON.stringify(data)){data=next;render()}
+  if(action==='mark')message('Local record updated.');
+  if(action==='sync')message(data.items.some(p=>p.error)?'Refresh finished with warnings. See Data sources.':'Report refreshed.');
+ }catch(e){message('Could not refresh. Check the local server and settings. Previous readings remain visible.')}
+ finally{busy=false;$('sync').disabled=false}
+}
+$('period').onclick=e=>{if(e.target.dataset.days){days=+e.target.dataset.days;render()}};
+$('site').onchange=e=>{selected=e.target.value;render()};
+$('channel').onchange=$('stage').onchange=render;
+$('sync').onclick=()=>{message('Refreshing your reports…');request('sync')};
+$('campaigns').onclick=async e=>{
+ const action=e.target.dataset.action;
+ if(!action)return;
+ const box=e.target.closest('details'), c=e.target.closest('tr').dataset.channel;
+ const p=data.items.find(p=>p.key===box.dataset.product),code=box.dataset.code,plan=p.campaigns[code];
+ if(action==='copy'){
+   const link=plan.links[c];
+   if(!link||!link.startsWith('https://'))return;
+   try{await navigator.clipboard.writeText(link);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy link',1750)}
+   catch{const url=box.querySelector('.url');url.hidden=false;url.textContent=link;const r=document.createRange();r.selectNodeContents(url);getSelection().removeAllRanges();getSelection().addRange(r)}
+ }else if(action==='mark'&&token){
+   const remove=!!plan.posted[c];
+   pending={product:p.key,campaign:code,placement:c,date:null};
+   $('dtitle').textContent=remove?'Clear publication record?':'Confirm publication';
+   $('ddetail').textContent=p.name+' · '+label(c)+' · '+code;
+   $('date-field').hidden=remove;
+   $('posted').max=data.date;
+   $('posted').value=data.date;
+   $('save').textContent=remove?'Clear record':'Save record';
+   $('confirm').showModal();
+ }
+};
+$('cancel').onclick=()=>{$('confirm').close();pending=null};
+$('save').onclick=()=>{
+ if(!pending||busy)return;
+ if(!$('date-field').hidden){
+  if(!$('posted').value||!$('posted').reportValidity())return;
+  pending.date=$('posted').value;
+ }
+ $('confirm').close();request('mark',pending);pending=null;
+};
+$('export').onclick=()=>{
+ const csv=exportsList.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.download='reels-'+data.date+'-'+days+'d.csv';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+render();
+if(token){
+ request('data');
+ setInterval(()=>{if(!document.hidden&&!$('confirm').open)request('data')},60000);
+}
+</script>
+</body>
+</html>

@@ -20,12 +20,19 @@ Use a tool-connected language model to interpret the sources. Save `claims.json`
 
 Check each quotation against the source and confirm the public workflow supports the wording. Set status to `verified` only when both checks pass. Preserve conflicting evidence for review. Never expose internal numbers, customer data or private implementation details. Label illustrative examples and include required disclosures.
 
-## 3. Write the brief
+## 3. Prepare the links and write the brief
+
+Use the reviewed public product URL. It may include a required public query or anchor. Never use a signed link, a personal identifier or a private route. Run `python campaign_links.py PRODUCT-ID YYYY-MM-DD` from the repo root using the actual product ID and planned date in the configured time zone. The default post number is 1. If a different number is needed, choose `--post N` before first generation and reuse it for every check. Keep one daily package per product.
+
+The generator saves `campaign-links.json` in the run folder. Use its `campaignId` in the plan. The same run reuses matching links and refuses a conflicting file. Review a mismatch with the owner before replacing a planned URL. Keep an already delivered campaign unchanged. Resume older work under its existing ID and record the generated tracking ID separately if needed.
 
 1. In the plan, describe the person, task, obstacle, usual alternative, specific difference and evidence. Could any competitor use the pitch unchanged? If so, make the demonstration more specific.
 2. Write `storyboard.md` with beats, lengths, visible copy and action. Show the problem and benefit in the first three seconds with sound off. Demonstrate one real action, show the result, then hold a readable next step.
 3. Write `narration.txt` word for word. Write separate company captions and personal introductions for LinkedIn, Facebook and Instagram in `captions.md`. Carry the use case through every opening line. End each draft with a dedicated line of three relevant hashtags by default. Preserve disclosures, use public links only and avoid invented personal experiences.
-4. Compare with prior drafts and any owner-provided posting history, including close semantic matches. Revise repeated angles or wording. Record coverage limits. Check the opening line alone.
+4. In each draft put the matching generated link on its own line directly above the final hashtags. Keep the same text in `captions.md` and six UTF-8 files under the run folder's `captions/` directory. Use `linkedin_company.txt`, `facebook_company.txt`, `instagram_company.txt`, `linkedin_personal.txt`, `facebook_personal.txt` and `instagram_personal.txt`. Include the personal link in the introduction even when the original is embedded. Run `python campaign_links.py PRODUCT-ID YYYY-MM-DD --check` before handing over the brief and after any edit. Fix a missing or mismatched URL and repeat the check. Confirm the CTA, product and hashtags by reading each draft. The script checks exact link placement only.
+5. Compare with prior drafts and any owner-provided posting history, including close semantic matches. Revise repeated angles or wording. Record coverage limits. Check the opening line alone.
+
+6. Open the updated `local/dashboard.html` from the completed link check. Check that the dated campaign and six placements appear under Morning campaigns. A run for a future day appears in the date filter starting that day. Do not post, record a publication, enable sync or add credentials. Mention delayed readings and the report location separately from the draft status. If a completed run is resumed without edits, use `python dashboard.py build` to refresh the local view.
 
 **Brief mode ends here.** Report `brief ready` once supported, or `blocked` with missing evidence. The [example](EXAMPLE.md) shows the expected level of detail.
 

@@ -22,6 +22,9 @@ Fictional product for a shared workshop. This illustrates the writing and eviden
 >
 > Search “cordless drill” in Shelf Slip and see the assigned shelf next to the tool. Start by labeling one shelf in your workshop.
 >
+> https://example.com/?utm_id=reel-shelf-slip-20270103-01&utm_campaign=reel-shelf-slip-20270103-01&utm_source=instagram&utm_medium=social&utm_content=company-reel
 > #Makerspace #ToolStorage #WorkshopOrganization
+
+This fictional placement uses post 1 on January 3. The Instagram personal draft would use `utm_content=personal-reel` with the same campaign ID. Use your own public host when generating real links.
 
 The timing is provisional. Measure the full voice take before choosing clip lengths. The first frame and the caption each need to work on their own.
